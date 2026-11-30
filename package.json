@@ -1,0 +1,27 @@
+{
+  "name": "prayosha-privilege-erp",
+  "version": "2.0.0",
+  "description": "Enterprise Resource Planning & POS Suite for Prayosha Privilege Restaurant, 1,200-Pax Banquet & Lawn (Surat)",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix Back-end install && npm --prefix Front-end install",
+    "build": "npm --prefix Front-end run build",
+    "start": "node Back-end/src/server.js",
+    "dev:backend": "npm --prefix Back-end run dev",
+    "dev:frontend": "npm --prefix Front-end run dev"
+  },
+  "keywords": [
+    "erp",
+    "pos",
+    "restaurant",
+    "banquet",
+    "destination-wedding",
+    "surat",
+    "supabase",
+    "cloudflare-r2",
+    "vue3",
+    "nodejs"
+  ],
+  "author": "Prayosha Privilege",
+  "license": "ISC"
+}

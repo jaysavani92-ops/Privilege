@@ -1,0 +1,31 @@
+# Node dependencies
+node_modules/
+Back-end/node_modules/
+Front-end/node_modules/
+
+# Environment files
+.env
+Back-end/.env
+Front-end/.env
+*.env.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Build output
+Front-end/dist/
+dist/
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+
+# Binaries
+cloudflared.exe
+*.exe

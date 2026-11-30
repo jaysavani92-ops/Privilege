@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: prayosha-privilege-erp
+    runtime: node
+    plan: free
+    region: singapore # Closest low-latency region to India / Surat
+    buildCommand: npm --prefix Back-end install && npm --prefix Front-end install && npm --prefix Front-end run build
+    startCommand: node Back-end/src/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
