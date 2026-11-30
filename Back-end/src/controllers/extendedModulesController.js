@@ -128,7 +128,7 @@ export const getSuperAdminStats = (req, res) => {
     success: true,
     data: {
       campusStatus: '100% Operational',
-      activeModules: 18,
+      activeModules: 23,
       grandBanquetCapacity: 1200,
       lawnCapacity: 2500,
       restaurantTablesTotal: mockDb.tables.length,
