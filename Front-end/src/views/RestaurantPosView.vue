@@ -7,17 +7,30 @@
         <p class="text-xs text-slate-400">Live floor map, captain order management, KOT generation & billing</p>
       </div>
 
-      <!-- Section Filter Pills -->
-      <div class="flex items-center space-x-1 bg-slate-900 border border-slate-800 p-1 rounded-lg">
-        <button
-          v-for="sec in sections"
-          :key="sec"
-          @click="activeSection = sec"
-          class="px-3 py-1.5 rounded-md text-xs font-semibold transition"
-          :class="activeSection === sec ? 'bg-brand-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'"
+      <!-- Section Filter Pills & Tablet POS Link -->
+      <div class="flex items-center space-x-2">
+        <router-link
+          to="/pos"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow transition hover:scale-105"
+          :style="{
+            background: 'var(--accent-gradient)',
+            color: 'var(--accent-text)'
+          }"
         >
-          {{ sec }}
-        </button>
+          <span>📱 Open Captain Tablet POS &rarr;</span>
+        </router-link>
+
+        <div class="flex items-center space-x-1 bg-slate-900 border border-slate-800 p-1 rounded-lg">
+          <button
+            v-for="sec in sections"
+            :key="sec"
+            @click="activeSection = sec"
+            class="px-3 py-1.5 rounded-md text-xs font-semibold transition"
+            :class="activeSection === sec ? 'bg-amber-500 text-slate-950 font-bold shadow' : 'text-slate-400 hover:text-white'"
+          >
+            {{ sec }}
+          </button>
+        </div>
       </div>
     </div>
 

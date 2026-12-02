@@ -3,11 +3,13 @@ node_modules/
 Back-end/node_modules/
 Front-end/node_modules/
 
-# Environment files
+# Environment & Credential files
 .env
 Back-end/.env
 Front-end/.env
 *.env.local
+Key Details.txt
+Login Details.txt
 
 # Logs
 npm-debug.log*

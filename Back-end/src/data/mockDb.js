@@ -214,6 +214,12 @@ export const mockDb = {
     { id: 'inv-07', itemName: 'Bio-degradable Banquet Plates', category: 'Packaging', currentStock: 1400, unit: 'pcs', minReorder: 400, unitPrice: 6.5, status: 'sufficient', supplier: 'EcoPack Solutions Surat' }
   ],
 
+  // Invoices & Billing
+  invoices: [
+    { id: 'inv-101', invoiceNumber: 'INV/2026/0148', type: 'restaurant', referenceTitle: 'Table T-01 (AC Dining Hall)', customerName: 'Rajesh Shah', subtotal: 1762, cgst: 44.05, sgst: 44.05, total: 1850, paymentMode: 'UPI / QR', status: 'paid', date: '2026-11-26' },
+    { id: 'inv-102', invoiceNumber: 'INV/2026/0149', type: 'restaurant', referenceTitle: 'Table T-07 (Family Lounge)', customerName: 'Dinesh Patel', subtotal: 3904, cgst: 97.60, sgst: 97.60, total: 4100, paymentMode: 'Credit / Debit Card', status: 'paid', date: '2026-11-26' }
+  ],
+
   // 11. Accounts Management
   accountsLedger: [
     { id: 'acc-1', voucherNumber: 'VCH-26-081', type: 'income', category: 'Banquet Advance', amount: 150000, mode: 'Bank Transfer / RTGS', ref: 'PP-BNQ-2601 (Harshil Shah Reception)', date: '2026-11-15' },
@@ -250,12 +256,26 @@ export const mockDb = {
 
   // 14. Menu Items
   menuItems: [
+    { id: 'soup-01', name: 'Manchow Soup with Crispy Noodles', category: 'Soups & Shurba', price: 170, dietary: 'veg', isJain: false, description: 'Spicy Indo-Chinese dark soup packed with finely chopped veggies, garlic, and served with fried noodles.', isAvailable: true },
+    { id: 'soup-02', name: 'Sweet Corn Veg Soup', category: 'Soups & Shurba', price: 150, dietary: 'veg', isJain: true, description: 'Velvety comforting soup loaded with sweet American corn kernels and finely diced seasonal vegetables.', isAvailable: true },
+    { id: 'soup-03', name: 'Hot & Sour Vegetable Soup', category: 'Soups & Shurba', price: 160, dietary: 'veg', isJain: true, description: 'Tangy and peppery soup loaded with mushrooms, bamboo shoots, shredded cabbage and tofu.', isAvailable: true },
+    { id: 'soup-04', name: 'Cream of Tomato Soup with Herb Croutons', category: 'Soups & Shurba', price: 160, dietary: 'veg', isJain: true, description: 'Rich roasted ripe tomato soup finished with fresh cream and golden toasted bread croutons.', isAvailable: true },
     { id: 'menu-01', name: 'Surati Sev Khaman Platter', category: 'Surati Starters & Farsan', price: 220, dietary: 'veg', isJain: true, description: 'Velvety tempered gram flour savoury steamed cake topped with fresh coriander and nylon sev.', isAvailable: true },
-    { id: 'menu-02', name: 'Paneer Angara Tikka', category: 'Tandoor & Platters', price: 360, dietary: 'veg', isJain: true, description: 'Charcoal-smoked cottage cheese cubes marinated in spicy Mathania chili marinade and roasted bell peppers.', isAvailable: true },
-    { id: 'menu-03', name: 'Prayosha Special Kaju Curry', category: 'Paneer Specialties', price: 420, dietary: 'veg', isJain: true, description: 'Whole roasted cashews cooked in a luscious rich brown gravy enriched with mawa and spices.', isAvailable: true },
-    { id: 'menu-04', name: 'Paneer Butter Masala', category: 'Paneer Specialties', price: 380, dietary: 'veg', isJain: true, description: 'Velvety tomato and cashew makhani gravy enriched with fresh butter and paneer.', isAvailable: true },
-    { id: 'menu-05', name: 'Surati Undhiyu & Puri (Heritage)', category: 'Gujarati Kathiyawadi Heritage', price: 340, dietary: 'veg', isJain: false, description: 'Traditional slow-cooked Surati winter delicacy with purple yam, muthia, and surti papdi.', isAvailable: true },
-    { id: 'menu-06', name: 'Surati Ghari with Kesar Rabdi', category: 'Desserts & Mithai', price: 240, dietary: 'veg', isJain: true, description: 'World-famous Surat sweet made with rich mawa and pure desi ghee served with thick rabdi.', isAvailable: true }
+    { id: 'menu-02', name: 'Surati Locho with Butter & Chutney', category: 'Surati Starters & Farsan', price: 180, dietary: 'veg', isJain: false, description: 'Steaming hot Surat street delicacy served with special locho masala, melted Amul butter and spicy green chutney.', isAvailable: true },
+    { id: 'menu-03', name: 'Amiri Khaman Special', category: 'Surati Starters & Farsan', price: 200, dietary: 'veg', isJain: true, description: 'Crumbled khaman tossed with garlic, mustard seeds, pomegranate seeds and grated coconut.', isAvailable: true },
+    { id: 'menu-04', name: 'Paneer Angara Tikka', category: 'Tandoor & Starters', price: 360, dietary: 'veg', isJain: true, description: 'Charcoal-smoked cottage cheese cubes marinated in spicy Mathania chili marinade and roasted bell peppers.', isAvailable: true },
+    { id: 'menu-05', name: 'Malai Paneer Tikka (Mughlai)', category: 'Tandoor & Starters', price: 380, dietary: 'veg', isJain: true, description: 'Delicate cream and cashew-crusted soft paneer skewers cooked in charcoal tandoor.', isAvailable: true },
+    { id: 'menu-06', name: 'Tandoori Stuffed Mushroom', category: 'Tandoor & Starters', price: 340, dietary: 'veg', isJain: false, description: 'Plump button mushrooms stuffed with spiced cheese and spinach, chargrilled to perfection.', isAvailable: true },
+    { id: 'menu-07', name: 'Prayosha Special Kaju Curry', category: 'Paneer Specialties', price: 420, dietary: 'veg', isJain: true, description: 'Whole roasted cashews cooked in a luscious rich brown gravy enriched with mawa and spices.', isAvailable: true },
+    { id: 'menu-08', name: 'Paneer Butter Masala', category: 'Paneer Specialties', price: 380, dietary: 'veg', isJain: true, description: 'Velvety tomato and cashew makhani gravy enriched with fresh butter and paneer.', isAvailable: true },
+    { id: 'menu-09', name: 'Paneer Toofani Handi', category: 'Paneer Specialties', price: 390, dietary: 'veg', isJain: false, description: 'Fiery cottage cheese preparation with cracked coriander, bell peppers and onion tomato gravy.', isAvailable: true },
+    { id: 'menu-10', name: 'Surati Undhiyu & Puri (Heritage)', category: 'Gujarati Kathiyawadi Heritage', price: 340, dietary: 'veg', isJain: false, description: 'Traditional slow-cooked Surati winter delicacy with purple yam, muthia, and surti papdi.', isAvailable: true },
+    { id: 'menu-11', name: 'Ringan no Oro with Bajra Rotla & Desi Ghee', category: 'Gujarati Kathiyawadi Heritage', price: 320, dietary: 'veg', isJain: false, description: 'Smoky fire-roasted eggplant mash served with hot clay-baked pearl millet flatbread and pure cow ghee.', isAvailable: true },
+    { id: 'menu-12', name: 'Butter Garlic Naan', category: 'Breads & Rice', price: 85, dietary: 'veg', isJain: false, description: 'Clay oven leavened flatbread brushed with crushed garlic butter and coriander.', isAvailable: true },
+    { id: 'menu-13', name: 'Tandoori Butter Roti (3 Pcs)', category: 'Breads & Rice', price: 75, dietary: 'veg', isJain: true, description: 'Whole wheat tandoori rotis brushed with fresh butter.', isAvailable: true },
+    { id: 'menu-14', name: 'Surati Ghari with Kesar Rabdi', category: 'Desserts & Mithai', price: 240, dietary: 'veg', isJain: true, description: 'World-famous Surat sweet made with rich mawa and pure desi ghee served with thick rabdi.', isAvailable: true },
+    { id: 'menu-15', name: 'Angoor Basundi Bowl', category: 'Desserts & Mithai', price: 210, dietary: 'veg', isJain: true, description: 'Slow-condensed whole milk flavored with green cardamom, saffron threads and mini chenna dumplings.', isAvailable: true },
+    { id: 'menu-16', name: 'Surati Masala Rajwadi Chaas', category: 'Beverages & Mocktails', price: 60, dietary: 'veg', isJain: true, description: 'Chilled Surat churned buttermilk infused with roasted cumin, rock salt, mint and ginger.', isAvailable: true }
   ],
 
   // Bookings

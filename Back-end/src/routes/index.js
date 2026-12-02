@@ -7,6 +7,7 @@ import * as menu from '../controllers/menuController.js'
 import * as inventory from '../controllers/inventoryController.js'
 import * as billing from '../controllers/billingController.js'
 import * as media from '../controllers/mediaController.js'
+import * as userController from '../controllers/userController.js'
 import * as extended from '../controllers/extendedModulesController.js'
 import { isSupabaseConfigured } from '../config/supabase.js'
 import { isR2Configured } from '../config/r2.js'
@@ -34,8 +35,14 @@ router.get('/health', (req, res) => {
   })
 })
 
-// Module 1: User Management
-router.get('/users', extended.getUsers)
+// Module 1: User Management (Staff & RBAC)
+router.get('/users/roles', userController.getRoles)
+router.post('/users/verify-pin', userController.verifyPin)
+router.get('/users', userController.getUsers)
+router.get('/users/:id', userController.getUserById)
+router.post('/users', userController.createUser)
+router.put('/users/:id', userController.updateUser)
+router.delete('/users/:id', userController.deleteUser)
 
 // Module 2: Inventory Management
 router.get('/inventory/items', inventory.getInventoryItems)
@@ -100,9 +107,11 @@ router.post('/waste', extended.addWasteLog)
 router.get('/assets', extended.getAssets)
 
 // Module 17: POS / Order Taking Management
+// Module 17: POS / Restaurant Order Taking Management
 router.get('/restaurant/tables', restaurant.getTables)
 router.patch('/restaurant/tables/:id/status', restaurant.updateTableStatus)
 router.post('/restaurant/orders', restaurant.createOrUpdateOrder)
+router.post('/restaurant/tables/transfer', restaurant.transferTable)
 router.post('/restaurant/tables/:id/bill', restaurant.billTable)
 router.post('/restaurant/tables/:id/settle', restaurant.settleTable)
 

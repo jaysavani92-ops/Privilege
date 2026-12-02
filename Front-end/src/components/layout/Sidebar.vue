@@ -1,19 +1,32 @@
 <template>
-  <aside class="w-64 bg-slate-950 border-r border-slate-800 flex flex-col shrink-0 select-none">
+  <aside class="theme-nav-sidebar w-64 border-r flex flex-col shrink-0 select-none">
     <!-- Brand Header -->
-    <div class="h-16 px-4 border-b border-slate-800 flex items-center justify-between">
+    <div class="h-16 px-4 border-b flex items-center justify-between" :style="{ borderColor: 'var(--nav-border)' }">
       <div class="flex items-center space-x-2.5">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-brand-400 flex items-center justify-center text-slate-950 font-bold text-sm shadow">
+        <div
+          class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm shadow-md"
+          :style="{
+            background: 'var(--accent-gradient)',
+            color: 'var(--accent-text)'
+          }"
+        >
           PP
         </div>
         <div>
-          <h1 class="text-xs font-bold tracking-tight text-white leading-tight">
+          <h1 class="text-xs font-bold tracking-tight leading-tight" :style="{ color: 'var(--nav-text)' }">
             Prayosha Privilege
           </h1>
-          <p class="text-[10px] text-brand-400 font-medium">Surat ERP • 23 Modules</p>
+          <p class="text-[10px] font-semibold" :style="{ color: 'var(--accent-color)' }">Surat ERP • 23 Modules</p>
         </div>
       </div>
-      <span class="text-[9px] bg-brand-500/20 text-brand-300 border border-brand-500/40 px-1.5 py-0.5 rounded font-mono font-bold">23M</span>
+      <span
+        class="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold"
+        :style="{
+          backgroundColor: 'rgba(255, 255, 255, 0.08)',
+          color: 'var(--accent-color)',
+          border: '1px solid var(--nav-border)'
+        }"
+      >23M</span>
     </div>
 
     <!-- Navigation Scroll Area with 5 Functional Groups -->
