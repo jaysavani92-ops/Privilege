@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import DashboardView from '../views/DashboardView.vue'
+import LoginView from '../views/LoginView.vue'
 import RestaurantPosView from '../views/RestaurantPosView.vue'
 import PosOrderTerminalView from '../views/PosOrderTerminalView.vue'
 import BanquetBookingView from '../views/BanquetBookingView.vue'
@@ -35,6 +36,7 @@ import KitchenDisplaySystemView from '../views/KitchenDisplaySystemView.vue'
 import CommunicationGatewayView from '../views/CommunicationGatewayView.vue'
 
 const routes = [
+  { path: '/login', name: 'login', component: LoginView, meta: { title: 'Staff Sign In' } },
   { path: '/', name: 'dashboard', component: DashboardView, meta: { title: 'Executive Overview' } },
   
   // Module 17: POS / Order Taking Management

@@ -5,32 +5,24 @@
       <!-- Main Theme Selector Trigger Button -->
       <button
         @click="isOpen = !isOpen"
-        class="group flex items-center space-x-2 px-3 py-1.5 rounded-lg border transition-all duration-200 cursor-pointer shadow-sm hover:scale-[1.02]"
-        :style="{
-          backgroundColor: 'var(--card-inner-bg)',
-          borderColor: 'var(--nav-border)',
-          color: 'var(--nav-text)'
-        }"
-        title="Choose ERP Theme (5 Distinct Designs)"
+        class="group flex items-center space-x-2 px-2.5 py-1.5 rounded-lg border border-white/15 bg-white/10 hover:bg-white/15 text-slate-100 transition-all duration-200 cursor-pointer shadow-sm"
+        title="Choose ERP Theme (5 Designs)"
       >
         <!-- Palette Symbol -->
         <div class="relative flex items-center justify-center">
-          <Palette class="w-4 h-4 transition-transform group-hover:rotate-12" :style="{ color: 'var(--accent-color)' }" />
-          <span
-            class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full"
-            :style="{ backgroundColor: 'var(--accent-color)' }"
-          ></span>
+          <Palette class="w-4 h-4 text-amber-400 transition-transform group-hover:rotate-12" />
+          <span class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-amber-400"></span>
         </div>
 
         <div class="hidden sm:flex flex-col text-left">
-          <span class="text-[9px] uppercase tracking-wider font-bold opacity-70 leading-none">Theme</span>
-          <span class="text-xs font-bold leading-tight flex items-center gap-1">
+          <span class="text-[9px] uppercase tracking-wider font-bold text-slate-300 leading-none">Theme</span>
+          <span class="text-xs font-bold leading-tight text-white flex items-center gap-1">
             {{ activeTheme.name }}
           </span>
         </div>
 
         <ChevronDown
-          class="w-3.5 h-3.5 opacity-60 transition-transform duration-200"
+          class="w-3.5 h-3.5 text-slate-300 transition-transform duration-200"
           :class="{ 'rotate-180': isOpen }"
         />
       </button>
@@ -38,15 +30,10 @@
       <!-- Quick 1-Click Cycle Button -->
       <button
         @click="themeStore.cycleTheme"
-        class="p-1.5 rounded-lg border transition-all duration-200 hover:scale-105 cursor-pointer"
-        :style="{
-          backgroundColor: 'var(--card-inner-bg)',
-          borderColor: 'var(--nav-border)',
-          color: 'var(--nav-text)'
-        }"
+        class="p-1.5 rounded-lg border border-white/15 bg-white/10 hover:bg-white/15 text-amber-400 transition-all duration-200 hover:scale-105 cursor-pointer"
         title="Quick Cycle to Next Theme"
       >
-        <Sparkles class="w-3.5 h-3.5" :style="{ color: 'var(--accent-color)' }" />
+        <Sparkles class="w-3.5 h-3.5" />
       </button>
     </div>
 

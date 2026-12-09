@@ -4,11 +4,12 @@
 export const mockDb = {
   // 1. User Management
   users: [
-    { id: 'usr-1', name: 'Devendra Patel', email: 'admin@prayosha.com', role: 'super_admin', phone: '+91 98250 11000', status: 'active' },
-    { id: 'usr-2', name: 'Rajesh Shah', email: 'banquet@prayosha.com', role: 'banquet_manager', phone: '+91 98251 22000', status: 'active' },
-    { id: 'usr-3', name: 'Nilesh Varma', email: 'lawn@prayosha.com', role: 'lawn_coordinator', phone: '+91 98252 33000', status: 'active' },
-    { id: 'usr-4', name: 'Ramesh Patel', email: 'captain@prayosha.com', role: 'restaurant_captain', phone: '+91 98253 44000', status: 'active' },
-    { id: 'usr-5', name: 'Chef Arvind Maharaj', email: 'kitchen@prayosha.com', role: 'executive_chef', phone: '+91 98254 55000', status: 'active' }
+    { id: 'usr-1', name: 'Devendra Patel', email: 'admin@prayosha.com', role: 'super_admin', phone: '+91 98250 11000', status: 'active', pinCode: '1111', assignedSection: 'All Sections' },
+    { id: 'usr-2', name: 'Rajesh Shah', email: 'banquet@prayosha.com', role: 'banquet_manager', phone: '+91 98251 22000', status: 'active', pinCode: '2222', assignedSection: 'Grand Ballroom' },
+    { id: 'usr-3', name: 'Nilesh Varma', email: 'lawn@prayosha.com', role: 'lawn_coordinator', phone: '+91 98252 33000', status: 'active', pinCode: '3333', assignedSection: 'Family Lounge' },
+    { id: 'usr-4', name: 'Ramesh Patel', email: 'captain@prayosha.com', role: 'restaurant_captain', phone: '+91 98253 44000', status: 'active', pinCode: '1234', assignedSection: 'AC Dining Hall' },
+    { id: 'usr-5', name: 'Chef Arvind Maharaj', email: 'kitchen@prayosha.com', role: 'executive_chef', phone: '+91 98254 55000', status: 'active', pinCode: '5566', assignedSection: 'Central Mega-Kitchen' },
+    { id: 'usr-6', name: 'Suresh Desai', email: 'suresh.cap@prayosha.com', role: 'restaurant_captain', phone: '+91 98255 77880', status: 'active', pinCode: '7788', assignedSection: 'Terrace Garden' }
   ],
 
   // 9. Campus Management
@@ -88,9 +89,9 @@ export const mockDb = {
 
   // 8. Royalty / Loyalty Program Management
   loyaltyMembers: [
-    { id: 'loy-1', memberCode: 'PP-VIP-1001', name: 'Pareshbhai Kothari', phone: '+91 98250 88991', tier: 'VIP Royal', pointsBalance: 4250, totalSpend: 285000, lastVisit: '2026-11-20' },
-    { id: 'loy-2', memberCode: 'PP-GLD-1045', name: 'Dharmesh Mehta', phone: '+91 98795 33221', tier: 'Gold', pointsBalance: 1680, totalSpend: 92000, lastVisit: '2026-11-25' },
-    { id: 'loy-3', memberCode: 'PP-SLV-2102', name: 'Jayshreeben Patel', phone: '+91 94280 66778', tier: 'Silver', pointsBalance: 650, totalSpend: 34500, lastVisit: '2026-11-18' }
+    { id: 'loy-1', memberCode: 'PP-VIP-1001', name: 'Pareshbhai Kothari', phone: '+91 98250 88991', tier: 'VIP Royal', pointsBalance: 4250, totalSpend: 285000, lastVisit: '2026-11-20', preferredDiet: 'jain', preferredSpice: 'medium' },
+    { id: 'loy-2', memberCode: 'PP-GLD-1045', name: 'Dharmesh Mehta', phone: '+91 98795 33221', tier: 'Gold', pointsBalance: 1680, totalSpend: 92000, lastVisit: '2026-11-25', preferredDiet: 'regular', preferredSpice: 'spicy' },
+    { id: 'loy-3', memberCode: 'PP-SLV-2102', name: 'Jayshreeben Patel', phone: '+91 94280 66778', tier: 'Silver', pointsBalance: 650, totalSpend: 34500, lastVisit: '2026-11-18', preferredDiet: 'swaminarayan', preferredSpice: 'mild' }
   ],
 
   // 10. Inquiry Management (Leads & CRM)
@@ -129,17 +130,54 @@ export const mockDb = {
 
   // 17. Restaurant & POS Tables
   tables: [
-    { id: 'tbl-01', tableNumber: 'T-01', section: 'AC Dining Hall', capacity: 4, status: 'occupied', currentOrderId: 'ord-101', pax: 3, captain: 'Ramesh Patel', orderAmount: 1850 },
-    { id: 'tbl-02', tableNumber: 'T-02', section: 'AC Dining Hall', capacity: 2, status: 'available', currentOrderId: null, pax: 0, captain: null, orderAmount: 0 },
-    { id: 'tbl-03', tableNumber: 'T-03', section: 'AC Dining Hall', capacity: 4, status: 'available', currentOrderId: null, pax: 0, captain: null, orderAmount: 0 },
-    { id: 'tbl-04', tableNumber: 'T-04', section: 'AC Dining Hall', capacity: 6, status: 'billed', currentOrderId: 'ord-104', pax: 5, captain: 'Sanjay Shah', orderAmount: 3420 },
-    { id: 'tbl-05', tableNumber: 'T-05', section: 'AC Dining Hall', capacity: 4, status: 'reserved', currentOrderId: null, pax: 4, captain: 'Jayesh', orderAmount: 0, reservedFor: 'Pooja Desai (08:30 PM)' },
-    { id: 'tbl-06', tableNumber: 'T-06', section: 'AC Dining Hall', capacity: 8, status: 'available', currentOrderId: null, pax: 0, captain: null, orderAmount: 0 },
-    { id: 'tbl-07', tableNumber: 'T-07', section: 'Family Lounge', capacity: 6, status: 'occupied', currentOrderId: 'ord-107', pax: 6, captain: 'Nilesh Varma', orderAmount: 4100 },
-    { id: 'tbl-08', tableNumber: 'T-08', section: 'Family Lounge', capacity: 8, status: 'available', currentOrderId: null, pax: 0, captain: null, orderAmount: 0 },
-    { id: 'tbl-11', tableNumber: 'T-11', section: 'Terrace Garden', capacity: 4, status: 'available', currentOrderId: null, pax: 0, captain: null, orderAmount: 0 },
-    { id: 'tbl-12', tableNumber: 'T-12', section: 'Terrace Garden', capacity: 4, status: 'occupied', currentOrderId: 'ord-112', pax: 2, captain: 'Vikram', orderAmount: 1250 }
+    {
+      id: 'tbl-01', tableNumber: 'T-01', section: 'AC Dining Hall', capacity: 4, status: 'occupied',
+      currentOrderId: 'ord-101', pax: 3, captain: 'Ramesh Patel', orderAmount: 1850,
+      guestName: 'Pareshbhai Kothari', guestPhone: '+91 98250 88991',
+      seatedAt: new Date(Date.now() - 32 * 60000).toISOString(),
+      activeItems: [
+        { id: 'menu-04', name: 'Paneer Angara Tikka', price: 360, quantity: 2, preference: 'jain', spiceLevel: 'spicy', portionSplit: '', modifiers: [], notes: '', status: 'fired', kotNumber: 'KOT-8491', course: 'Course 1' },
+        { id: 'menu-01', name: 'Surati Sev Khaman Platter', price: 220, quantity: 1, preference: 'regular', spiceLevel: 'medium', portionSplit: '', modifiers: [], notes: '', status: 'fired', kotNumber: 'KOT-8491', course: 'Course 1' },
+        { id: 'menu-12', name: 'Butter Garlic Naan', price: 85, quantity: 4, preference: 'regular', spiceLevel: 'medium', portionSplit: '', modifiers: [], notes: '', status: 'fired', kotNumber: 'KOT-8491', course: 'Course 2' }
+      ]
+    },
+    { id: 'tbl-02', tableNumber: 'T-02', section: 'AC Dining Hall', capacity: 2, status: 'available', currentOrderId: null, pax: 0, captain: null, orderAmount: 0, activeItems: [] },
+    { id: 'tbl-03', tableNumber: 'T-03', section: 'AC Dining Hall', capacity: 4, status: 'available', currentOrderId: null, pax: 0, captain: null, orderAmount: 0, activeItems: [] },
+    {
+      id: 'tbl-04', tableNumber: 'T-04', section: 'AC Dining Hall', capacity: 6, status: 'billed',
+      currentOrderId: 'ord-104', pax: 5, captain: 'Sanjay Shah', orderAmount: 3420,
+      guestName: 'Dharmesh Mehta', guestPhone: '+91 98795 33221',
+      seatedAt: new Date(Date.now() - 58 * 60000).toISOString(),
+      activeItems: [
+        { id: 'menu-07', name: 'Prayosha Special Kaju Curry', price: 420, quantity: 3, preference: 'jain', spiceLevel: 'medium', portionSplit: '', modifiers: [], notes: '', status: 'fired', kotNumber: 'KOT-8480', course: 'Course 2' },
+        { id: 'menu-08', name: 'Paneer Butter Masala', price: 380, quantity: 2, preference: 'regular', spiceLevel: 'medium', portionSplit: '', modifiers: [], notes: '', status: 'fired', kotNumber: 'KOT-8480', course: 'Course 2' }
+      ]
+    },
+    { id: 'tbl-05', tableNumber: 'T-05', section: 'AC Dining Hall', capacity: 4, status: 'reserved', currentOrderId: null, pax: 4, captain: 'Jayesh', orderAmount: 0, reservedFor: 'Pooja Desai (08:30 PM)', activeItems: [] },
+    { id: 'tbl-06', tableNumber: 'T-06', section: 'AC Dining Hall', capacity: 8, status: 'available', currentOrderId: null, pax: 0, captain: null, orderAmount: 0, activeItems: [] },
+    {
+      id: 'tbl-07', tableNumber: 'T-07', section: 'Family Lounge', capacity: 6, status: 'occupied',
+      currentOrderId: 'ord-107', pax: 6, captain: 'Nilesh Varma', orderAmount: 4100,
+      guestName: 'Kothari Family', guestPhone: '',
+      seatedAt: new Date(Date.now() - 45 * 60000).toISOString(),
+      activeItems: [
+        { id: 'menu-07', name: 'Prayosha Special Kaju Curry', price: 420, quantity: 2, preference: 'jain', spiceLevel: 'medium', portionSplit: '', modifiers: [], notes: '', status: 'fired', kotNumber: 'KOT-8492', course: 'Course 2' },
+        { id: 'menu-08', name: 'Paneer Butter Masala', price: 380, quantity: 2, preference: 'regular', spiceLevel: 'medium', portionSplit: '', modifiers: [], notes: '', status: 'fired', kotNumber: 'KOT-8492', course: 'Course 2' }
+      ]
+    },
+    { id: 'tbl-08', tableNumber: 'T-08', section: 'Family Lounge', capacity: 8, status: 'available', currentOrderId: null, pax: 0, captain: null, orderAmount: 0, activeItems: [] },
+    { id: 'tbl-11', tableNumber: 'T-11', section: 'Terrace Garden', capacity: 4, status: 'available', currentOrderId: null, pax: 0, captain: null, orderAmount: 0, activeItems: [] },
+    {
+      id: 'tbl-12', tableNumber: 'T-12', section: 'Terrace Garden', capacity: 4, status: 'occupied',
+      currentOrderId: 'ord-112', pax: 2, captain: 'Vikram', orderAmount: 1250,
+      guestName: 'Walk-In Terrace Guest', guestPhone: '',
+      seatedAt: new Date(Date.now() - 18 * 60000).toISOString(),
+      activeItems: [
+        { id: 'soup-01', name: 'Manchow Soup with Crispy Noodles', price: 170, quantity: 2, preference: 'regular', spiceLevel: 'spicy', portionSplit: '1/2 (One by Two)', modifiers: [], notes: '', status: 'fired', kotNumber: 'KOT-8494', course: 'Course 1' }
+      ]
+    }
   ],
+  takeawayOrders: [],
 
   // 3. Recipe Management (BOM)
   recipes: [

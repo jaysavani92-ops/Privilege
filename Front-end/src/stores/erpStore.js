@@ -3,15 +3,21 @@ import { restaurantApi } from '../api/restaurantApi'
 import { banquetApi } from '../api/banquetApi'
 import { menuApi } from '../api/menuApi'
 import { inventoryApi } from '../api/inventoryApi'
+import { extendedApi } from '../api/extendedApi'
 
 export const useErpStore = defineStore('erp', {
   state: () => ({
     tables: [],
+    takeawayOrders: [],
     halls: [],
     cateringPackages: [],
     bookings: [],
     menuItems: [],
     inventory: [],
+    recipes: [],
+    waitingList: [],
+    loyaltyMembers: [],
+    kdsTickets: [],
     loading: false,
     selectedTable: null,
     cart: [],
@@ -26,7 +32,11 @@ export const useErpStore = defineStore('erp', {
     availableTablesCount: (state) => state.tables.filter(t => t.status === 'available').length,
     reservedTablesCount: (state) => state.tables.filter(t => t.status === 'reserved').length,
     billedTablesCount: (state) => state.tables.filter(t => t.status === 'billed').length,
-    
+
+    waitingQueueActive: (state) => state.waitingList.filter(w => w.status === 'waiting' || w.status === 'notified'),
+
+    readyKdsTickets: (state) => state.kdsTickets.filter(t => t.status === 'ready'),
+
     todayDineInRevenue: (state) => {
       return state.tables.reduce((acc, t) => acc + (t.orderAmount || 0), 0)
     },
@@ -39,10 +49,28 @@ export const useErpStore = defineStore('erp', {
       return state.inventory.filter(i => i.currentStock <= i.minReorder)
     },
 
+    // Map of menuItemId/dishName -> low stock ingredient warning
+    dishStockWarnings: (state) => {
+      const map = {}
+      for (const recipe of state.recipes) {
+        const lowIngs = (recipe.ingredients || []).filter(ing => {
+          const inv = state.inventory.find(i =>
+            i.itemName.toLowerCase().includes(ing.name.toLowerCase().split(' ')[0])
+          )
+          return inv && inv.currentStock <= inv.minReorder
+        })
+        if (lowIngs.length > 0) {
+          if (recipe.menuItemId) map[recipe.menuItemId] = lowIngs.map(i => i.name)
+          if (recipe.dishName) map[recipe.dishName.toLowerCase()] = lowIngs.map(i => i.name)
+        }
+      }
+      return map
+    },
+
     cartSubtotal: (state) => {
       return state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
     },
-    
+
     cartTaxes: (state) => {
       const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
       const cgst = +(subtotal * 0.025).toFixed(2)
@@ -61,25 +89,67 @@ export const useErpStore = defineStore('erp', {
     async fetchInitialData() {
       this.loading = true
       try {
-        const [tablesRes, hallsRes, pkgsRes, bookingsRes, menuRes, invRes] = await Promise.all([
+        const [
+          tablesRes,
+          hallsRes,
+          pkgsRes,
+          bookingsRes,
+          menuRes,
+          invRes,
+          recipesRes,
+          waitRes,
+          loyaltyRes,
+          kdsRes
+        ] = await Promise.all([
           restaurantApi.getTables(),
           banquetApi.getHalls(),
           banquetApi.getCateringPackages(),
           banquetApi.getBookings(),
           menuApi.getItems(),
-          inventoryApi.getItems()
+          inventoryApi.getItems(),
+          extendedApi.getRecipes(),
+          extendedApi.getWaitingList(),
+          extendedApi.getLoyaltyMembers(),
+          extendedApi.getKdsTickets()
         ])
 
-        if (tablesRes.success) this.tables = tablesRes.data
+        if (tablesRes.success) {
+          this.tables = tablesRes.data
+          if (tablesRes.takeawayOrders) this.takeawayOrders = tablesRes.takeawayOrders
+        }
         if (hallsRes.success) this.halls = hallsRes.data
         if (pkgsRes.success) this.cateringPackages = pkgsRes.data
         if (bookingsRes.success) this.bookings = bookingsRes.data
         if (menuRes.success) this.menuItems = menuRes.data
         if (invRes.success) this.inventory = invRes.data
+        if (recipesRes.success) this.recipes = recipesRes.data
+        if (waitRes.success) this.waitingList = waitRes.data
+        if (loyaltyRes.success) this.loyaltyMembers = loyaltyRes.data
+        if (kdsRes.success) this.kdsTickets = kdsRes.data
       } catch (err) {
         console.error('Failed to load initial ERP data:', err)
       } finally {
         this.loading = false
+      }
+    },
+
+    async refreshPosLive() {
+      try {
+        const [tablesRes, waitRes, kdsRes, invRes] = await Promise.all([
+          restaurantApi.getTables(),
+          extendedApi.getWaitingList(),
+          extendedApi.getKdsTickets(),
+          inventoryApi.getItems()
+        ])
+        if (tablesRes.success) {
+          this.tables = tablesRes.data
+          if (tablesRes.takeawayOrders) this.takeawayOrders = tablesRes.takeawayOrders
+        }
+        if (waitRes.success) this.waitingList = waitRes.data
+        if (kdsRes.success) this.kdsTickets = kdsRes.data
+        if (invRes.success) this.inventory = invRes.data
+      } catch (err) {
+        console.error('Failed to refresh POS live telemetry:', err)
       }
     },
 
@@ -117,7 +187,7 @@ export const useErpStore = defineStore('erp', {
 
     async placeTableOrder(pax = 2, captain = 'Captain') {
       if (!this.selectedTable || this.cart.length === 0) return null
-      
+
       const payload = {
         tableId: this.selectedTable.id,
         items: this.cart,
@@ -143,12 +213,15 @@ export const useErpStore = defineStore('erp', {
       const res = await restaurantApi.billTable(tableId)
       if (res.success) {
         const idx = this.tables.findIndex(t => t.id === tableId)
-        if (idx !== -1) this.tables[idx] = res.table
+        if (idx !== -1) {
+          this.tables[idx] = res.table
+          if (this.selectedTable?.id === tableId) this.selectedTable = res.table
+        }
       }
     },
 
-    async settleAndClearTable(tableId) {
-      const res = await restaurantApi.settleTable(tableId)
+    async settleAndClearTable(tableId, payload = {}) {
+      const res = await restaurantApi.settleTable(tableId, payload)
       if (res.success) {
         const idx = this.tables.findIndex(t => t.id === tableId)
         if (idx !== -1) {
@@ -158,6 +231,7 @@ export const useErpStore = defineStore('erp', {
           }
         }
       }
+      return res
     }
   }
 })

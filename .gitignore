@@ -7,6 +7,9 @@ Front-end/node_modules/
 .env
 Back-end/.env
 Front-end/.env
+env
+Back-end/env
+Front-end/env
 *.env.local
 Key Details.txt
 Login Details.txt
@@ -31,3 +34,6 @@ Thumbs.db
 # Binaries
 cloudflared.exe
 *.exe
+
+# Local attachments
+attachments/

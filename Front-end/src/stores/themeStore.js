@@ -3,11 +3,66 @@ import { ref } from 'vue'
 
 export const THEMES = [
   {
+    id: 'prayosha-executive',
+    name: 'Prayosha Executive Light',
+    mode: 'Signature Enterprise',
+    tagline: 'Crisp Daylight Canvas, Steel Navy Command & Warm Gold',
+    badge: 'Default Suite',
+    isDark: false,
+    appBg: '#f8fafc',
+    navBg: '#243859',
+    navBorder: 'rgba(148, 163, 184, 0.28)',
+    cardBg: '#ffffff',
+    cardBorder: '#e2e8f0',
+    accentColor: '#d97706',
+    accentGradient: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+    swatches: ['#f8fafc', '#243859', '#f59e0b'],
+    icon: 'Crown',
+    description: 'Clean enterprise daylight workspace with pure white cards, steel-navy command bars, and warm gold action highlights.'
+  },
+  {
+    id: 'alpine-pure',
+    name: 'Alpine Porcelain & Cobalt',
+    mode: 'Modern Light',
+    tagline: 'Ultra-Clean Swiss Enterprise Minimalist',
+    badge: 'Crisp Light',
+    isDark: false,
+    appBg: '#f8fafc',
+    navBg: '#1e2e4a',
+    navBorder: '#e2e8f0',
+    cardBg: '#ffffff',
+    cardBorder: '#e2e8f0',
+    accentColor: '#2563eb',
+    accentGradient: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+    swatches: ['#f8fafc', '#ffffff', '#2563eb'],
+    icon: 'Sparkles',
+    description: 'Razor-sharp enterprise light mode with pure white cards, crisp slate borders, and cobalt blue accents.'
+  },
+  {
+    id: 'sandstone-terracotta',
+    name: 'Desert Sandstone & Copper',
+    mode: 'Artisanal Warm Light',
+    tagline: 'Gujarati Cultural Heritage & Festivity',
+    badge: 'Heritage Warm',
+    isDark: false,
+    appBg: '#faf7f2',
+    navBg: '#1c1512',
+    navBorder: 'rgba(234, 88, 12, 0.25)',
+    cardBg: '#ffffff',
+    cardBorder: '#eaddd0',
+    accentColor: '#ea580c',
+    accentGradient: 'linear-gradient(135deg, #ea580c 0%, #c2410c 100%)',
+    swatches: ['#faf7f2', '#ffffff', '#ea580c'],
+    icon: 'Sun',
+    description: 'Artisanal warm hospitality theme inspired by Gujarati heritage, sandstone tones, and spiced copper.'
+  },
+  {
     id: 'regal-gold',
     name: 'Regal Obsidian & Gold',
     mode: 'Dark Luxury',
     tagline: '5-Star Luxury Banquet & Black-Tie Gala',
     badge: 'Luxury Dark',
+    isDark: true,
     appBg: '#090d16',
     navBg: '#05070c',
     navBorder: 'rgba(217, 119, 6, 0.3)',
@@ -17,24 +72,7 @@ export const THEMES = [
     accentGradient: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
     swatches: ['#090d16', '#111726', '#f59e0b'],
     icon: 'Crown',
-    description: 'Deep obsidian dark mode with crisp solid cards, 24K gold accents, and high-contrast typography.'
-  },
-  {
-    id: 'alpine-pure',
-    name: 'Alpine Porcelain & Cobalt',
-    mode: 'Modern Light',
-    tagline: 'Ultra-Clean Swiss Enterprise Minimalist',
-    badge: 'Crisp Light',
-    appBg: '#f8fafc',
-    navBg: '#ffffff',
-    navBorder: '#e2e8f0',
-    cardBg: '#ffffff',
-    cardBorder: '#e2e8f0',
-    accentColor: '#2563eb',
-    accentGradient: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-    swatches: ['#f8fafc', '#ffffff', '#2563eb'],
-    icon: 'Sparkles',
-    description: 'Razor-sharp European enterprise light mode with pure white cards, crisp slate borders, and electric cobalt blue.'
+    description: 'Deep obsidian dark mode with solid cards, 24K gold accents, and high-contrast typography.'
   },
   {
     id: 'emerald-forest',
@@ -42,6 +80,7 @@ export const THEMES = [
     mode: 'Botanical Dark',
     tagline: 'Lush 45,000 Sq.Ft Lawn & Garden Weddings',
     badge: 'Outdoor Lawn',
+    isDark: true,
     appBg: '#041610',
     navBg: '#020d09',
     navBorder: 'rgba(16, 185, 129, 0.3)',
@@ -51,51 +90,17 @@ export const THEMES = [
     accentGradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
     swatches: ['#041610', '#0a231b', '#10b981'],
     icon: 'Trees',
-    description: 'Deep forest botanical dark theme combining rich dark pine tones with radiant mint and champagne gold.'
-  },
-  {
-    id: 'midnight-cyan',
-    name: 'Nordic Midnight & Cyan',
-    mode: 'Modern SaaS Dark',
-    tagline: 'High-Velocity POS & Live Analytics',
-    badge: 'High-Tech Dark',
-    appBg: '#080c14',
-    navBg: '#04070d',
-    navBorder: 'rgba(6, 182, 212, 0.3)',
-    cardBg: '#0e1726',
-    cardBorder: 'rgba(255, 255, 255, 0.08)',
-    accentColor: '#06b6d4',
-    accentGradient: 'linear-gradient(135deg, #06b6d4 0%, #0284c7 100%)',
-    swatches: ['#080c14', '#0e1726', '#06b6d4'],
-    icon: 'Zap',
-    description: 'Modern high-tech dark theme with deep space navy undertones, solid slate cards, and vivid cyan indicators.'
-  },
-  {
-    id: 'sandstone-terracotta',
-    name: 'Desert Sandstone & Copper',
-    mode: 'Artisanal Warm Light',
-    tagline: 'Gujarati Cultural Heritage & Festivity',
-    badge: 'Heritage Warm',
-    appBg: '#faf7f2',
-    navBg: '#1c1512',
-    navBorder: 'rgba(234, 88, 12, 0.3)',
-    cardBg: '#ffffff',
-    cardBorder: '#eaddd0',
-    accentColor: '#ea580c',
-    accentGradient: 'linear-gradient(135deg, #ea580c 0%, #c2410c 100%)',
-    swatches: ['#faf7f2', '#ffffff', '#ea580c'],
-    icon: 'Sun',
-    description: 'Artisanal warm hospitality theme inspired by Gujarati heritage, sandstone tones, and spiced terracotta copper.'
+    description: 'Deep forest botanical dark theme combining rich pine tones with mint and champagne accents.'
   }
 ]
 
 export const useThemeStore = defineStore('theme', () => {
   const getInitialTheme = () => {
-    const saved = localStorage.getItem('prayosha_theme_v2')
+    const saved = localStorage.getItem('prayosha_theme_v3')
     if (saved && THEMES.some(t => t.id === saved)) {
       return saved
     }
-    return 'regal-gold'
+    return 'prayosha-executive'
   }
 
   const currentThemeId = ref(getInitialTheme())
@@ -104,7 +109,7 @@ export const useThemeStore = defineStore('theme', () => {
     const valid = THEMES.find(t => t.id === themeId)
     if (valid) {
       currentThemeId.value = themeId
-      localStorage.setItem('prayosha_theme_v2', themeId)
+      localStorage.setItem('prayosha_theme_v3', themeId)
       applyThemeToDom(themeId)
     }
   }
@@ -124,7 +129,6 @@ export const useThemeStore = defineStore('theme', () => {
     document.body.setAttribute('data-theme', themeId)
   }
 
-  // Initialize DOM on startup
   applyThemeToDom(currentThemeId.value)
 
   return {

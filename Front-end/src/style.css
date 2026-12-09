@@ -3,35 +3,149 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   PRAYOSHA PRIVILEGE ERP - 5 SIGNATURE ENTERPRISE THEMES
+   PRAYOSHA PRIVILEGE ERP - SIGNATURE ENTERPRISE DESIGN SYSTEM
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   THEME 1: REGAL OBSIDIAN & GOLD (Default Luxury Dark)
+   THEME 1 (DEFAULT): PRAYOSHA EXECUTIVE LIGHT
+   Crisp #F8FAFC Daylight Canvas + #0F172A Navy Command + Warm Gold & Emerald
    -------------------------------------------------------------------------- */
 :root,
+[data-theme="prayosha-executive"] {
+  --theme-id: 'prayosha-executive';
+  --app-bg: #f8fafc;
+  --nav-bg: #243859;
+  --nav-surface: #334d7a;
+  --nav-border: rgba(148, 163, 184, 0.28);
+  --nav-text: #f8fafc;
+  --nav-subtext: #cbd5e1;
+
+  --card-bg: #ffffff;
+  --card-inner-bg: #f8fafc;
+  --card-border: #e2e8f0;
+  --border-subtle: #e2e8f0;
+  --card-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+
+  --hero-bg: linear-gradient(135deg, #243859 0%, #334d7a 100%);
+  --hero-border: #3d5a8c;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent-color: #d97706;
+  --accent-bright: #f59e0b;
+  --accent-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  --accent-text: #0f172a;
+  --accent-glow: rgba(245, 158, 11, 0.22);
+  --accent-border: rgba(217, 119, 6, 0.35);
+
+  --input-bg: #ffffff;
+  --input-text: #0f172a;
+  --input-border: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   THEME 2: ALPINE PORCELAIN & COBALT
+   -------------------------------------------------------------------------- */
+[data-theme="alpine-pure"] {
+  --theme-id: 'alpine-pure';
+  --app-bg: #f8fafc;
+  --nav-bg: #1e2e4a;
+  --nav-surface: #2a3f63;
+  --nav-border: rgba(148, 163, 184, 0.24);
+  --nav-text: #f8fafc;
+  --nav-subtext: #cbd5e1;
+
+  --card-bg: #ffffff;
+  --card-inner-bg: #f1f5f9;
+  --card-border: #e2e8f0;
+  --border-subtle: #e2e8f0;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+
+  --hero-bg: linear-gradient(135deg, #1e3a5f 0%, #2b5082 100%);
+  --hero-border: #2b5082;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent-color: #2563eb;
+  --accent-bright: #3b82f6;
+  --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  --accent-text: #ffffff;
+  --accent-glow: rgba(37, 99, 235, 0.2);
+  --accent-border: rgba(37, 99, 235, 0.35);
+
+  --input-bg: #ffffff;
+  --input-text: #0f172a;
+  --input-border: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   THEME 3: DESERT SANDSTONE & COPPER
+   -------------------------------------------------------------------------- */
+[data-theme="sandstone-terracotta"] {
+  --theme-id: 'sandstone-terracotta';
+  --app-bg: #faf7f2;
+  --nav-bg: #1c1512;
+  --nav-surface: #2d221d;
+  --nav-border: rgba(234, 88, 12, 0.25);
+  --nav-text: #fffbeb;
+  --nav-subtext: #fed7aa;
+
+  --card-bg: #ffffff;
+  --card-inner-bg: #f9f3ec;
+  --card-border: #eaddd0;
+  --border-subtle: #efe3d7;
+  --card-shadow: 0 2px 8px rgba(67, 20, 7, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  --hero-bg: linear-gradient(135deg, #1c1512 0%, #3b241a 100%);
+  --hero-border: #432818;
+
+  --text-primary: #292524;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+
+  --accent-color: #ea580c;
+  --accent-bright: #f97316;
+  --accent-gradient: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  --accent-text: #ffffff;
+  --accent-glow: rgba(234, 88, 12, 0.25);
+  --accent-border: rgba(234, 88, 12, 0.35);
+
+  --input-bg: #ffffff;
+  --input-text: #292524;
+  --input-border: #d6c7b8;
+}
+
+/* --------------------------------------------------------------------------
+   THEME 4: REGAL OBSIDIAN & GOLD (Dark Mode)
+   -------------------------------------------------------------------------- */
 [data-theme="regal-gold"] {
   --theme-id: 'regal-gold';
   --app-bg: #090d16;
   --nav-bg: #05070c;
+  --nav-surface: #111726;
   --nav-border: rgba(217, 119, 6, 0.25);
   --nav-text: #f8fafc;
   --nav-subtext: #94a3b8;
-  --nav-active-bg: rgba(245, 158, 11, 0.15);
-  --nav-active-text: #fbbf24;
-  --nav-active-border: rgba(245, 158, 11, 0.4);
 
   --card-bg: #111726;
   --card-inner-bg: #182238;
   --card-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.08);
   --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+
+  --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --hero-border: rgba(245, 158, 11, 0.25);
 
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
 
   --accent-color: #f59e0b;
+  --accent-bright: #fbbf24;
   --accent-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
   --accent-text: #05070c;
   --accent-glow: rgba(245, 158, 11, 0.25);
@@ -43,65 +157,32 @@
 }
 
 /* --------------------------------------------------------------------------
-   THEME 2: ALPINE PORCELAIN & COBALT (Swiss Enterprise Minimalist Light)
-   -------------------------------------------------------------------------- */
-[data-theme="alpine-pure"] {
-  --theme-id: 'alpine-pure';
-  --app-bg: #f8fafc;
-  --nav-bg: #ffffff;
-  --nav-border: #e2e8f0;
-  --nav-text: #0f172a;
-  --nav-subtext: #64748b;
-  --nav-active-bg: rgba(37, 99, 235, 0.08);
-  --nav-active-text: #2563eb;
-  --nav-active-border: rgba(37, 99, 235, 0.35);
-
-  --card-bg: #ffffff;
-  --card-inner-bg: #f1f5f9;
-  --card-border: #e2e8f0;
-  --border-subtle: #e2e8f0;
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-
-  --accent-color: #2563eb;
-  --accent-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  --accent-text: #ffffff;
-  --accent-glow: rgba(37, 99, 235, 0.2);
-  --accent-border: rgba(37, 99, 235, 0.35);
-
-  --input-bg: #ffffff;
-  --input-text: #0f172a;
-  --input-border: #cbd5e1;
-}
-
-/* --------------------------------------------------------------------------
-   THEME 3: EMERALD PAVILION & LAWN (Deep Botanical Dark)
+   THEME 5: EMERALD PAVILION & LAWN (Dark Mode)
    -------------------------------------------------------------------------- */
 [data-theme="emerald-forest"] {
   --theme-id: 'emerald-forest';
   --app-bg: #041610;
   --nav-bg: #020d09;
+  --nav-surface: #0a231b;
   --nav-border: rgba(16, 185, 129, 0.25);
   --nav-text: #f0fdf4;
   --nav-subtext: #86efac;
-  --nav-active-bg: rgba(16, 185, 129, 0.15);
-  --nav-active-text: #34d399;
-  --nav-active-border: rgba(16, 185, 129, 0.4);
 
   --card-bg: #0a231b;
   --card-inner-bg: #103529;
   --card-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(16, 185, 129, 0.1);
+  --border-subtle: rgba(16, 185, 129, 0.14);
   --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+
+  --hero-bg: linear-gradient(135deg, #022c22 0%, #064e3b 100%);
+  --hero-border: rgba(16, 185, 129, 0.3);
 
   --text-primary: #f0fdf4;
   --text-secondary: #a7f3d0;
   --text-muted: #6ee7b7;
 
   --accent-color: #10b981;
+  --accent-bright: #34d399;
   --accent-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
   --accent-text: #020d09;
   --accent-glow: rgba(16, 185, 129, 0.25);
@@ -112,211 +193,129 @@
   --input-border: rgba(255, 255, 255, 0.14);
 }
 
-/* --------------------------------------------------------------------------
-   THEME 4: NORDIC MIDNIGHT & CYAN (Modern High-Tech Dark)
-   -------------------------------------------------------------------------- */
-[data-theme="midnight-cyan"] {
-  --theme-id: 'midnight-cyan';
-  --app-bg: #080c14;
-  --nav-bg: #04070d;
-  --nav-border: rgba(6, 182, 212, 0.25);
-  --nav-text: #f0f9ff;
-  --nav-subtext: #94a3b8;
-  --nav-active-bg: rgba(6, 182, 212, 0.15);
-  --nav-active-text: #38bdf8;
-  --nav-active-border: rgba(6, 182, 212, 0.4);
-
-  --card-bg: #0e1726;
-  --card-inner-bg: #152238;
-  --card-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
-
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-
-  --accent-color: #06b6d4;
-  --accent-gradient: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
-  --accent-text: #04070d;
-  --accent-glow: rgba(6, 182, 212, 0.25);
-  --accent-border: rgba(6, 182, 212, 0.35);
-
-  --input-bg: #152238;
-  --input-text: #f8fafc;
-  --input-border: rgba(255, 255, 255, 0.12);
-}
-
-/* --------------------------------------------------------------------------
-   THEME 5: DESERT SANDSTONE & COPPER (Gujarati Heritage Warm Light)
-   -------------------------------------------------------------------------- */
-[data-theme="sandstone-terracotta"] {
-  --theme-id: 'sandstone-terracotta';
-  --app-bg: #faf7f2;
-  --nav-bg: #1c1512;
-  --nav-border: rgba(234, 88, 12, 0.25);
-  --nav-text: #fffbeb;
-  --nav-subtext: #fed7aa;
-  --nav-active-bg: rgba(234, 88, 12, 0.2);
-  --nav-active-text: #fb923c;
-  --nav-active-border: rgba(234, 88, 12, 0.4);
-
-  --card-bg: #ffffff;
-  --card-inner-bg: #f5ede4;
-  --card-border: #eaddd0;
-  --border-subtle: #f5ede4;
-  --card-shadow: 0 2px 8px rgba(67, 20, 7, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
-
-  --text-primary: #292524;
-  --text-secondary: #57534e;
-  --text-muted: #78716c;
-
-  --accent-color: #ea580c;
-  --accent-gradient: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
-  --accent-text: #ffffff;
-  --accent-glow: rgba(234, 88, 12, 0.25);
-  --accent-border: rgba(234, 88, 12, 0.35);
-
-  --input-bg: #ffffff;
-  --input-text: #292524;
-  --input-border: #d6c7b8;
-}
-
 /* ==========================================================================
-   GLOBAL BASE & LAYOUT BEHAVIOR
+   GLOBAL BASE & TYPOGRAPHY
    ========================================================================== */
-
 @layer base {
   body {
     background-color: var(--app-bg);
     color: var(--text-primary);
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 }
 
-/* ==========================================================================
-   NAVIGATION BAR STYLING (SIDEBAR & TOPBAR)
-   ========================================================================== */
-
-.theme-nav-sidebar {
-  background-color: var(--nav-bg) !important;
-  border-right-color: var(--nav-border) !important;
-  color: var(--nav-text) !important;
-  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15) !important;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
 .theme-nav-topbar {
-  background-color: var(--nav-bg) !important;
-  border-bottom-color: var(--nav-border) !important;
-  color: var(--nav-text) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
-/* Sidebar Links */
-.theme-nav-sidebar a {
-  transition: all 0.2s ease;
-}
-
-.theme-nav-sidebar a.router-link-active,
-.theme-nav-sidebar a.bg-brand-500\/20,
-.theme-nav-sidebar a.bg-slate-800,
-.theme-nav-sidebar a.bg-amber-500\/20,
-.theme-nav-sidebar a.bg-emerald-500\/20 {
-  background-color: var(--nav-active-bg) !important;
-  color: var(--nav-active-text) !important;
-  border: 1px solid var(--nav-active-border) !important;
-  box-shadow: 0 0 12px var(--accent-glow) !important;
-}
-
-.theme-nav-sidebar a:hover:not(.router-link-active) {
-  background-color: rgba(125, 125, 125, 0.08) !important;
-}
-
-.theme-nav-sidebar .text-slate-400 {
-  color: var(--nav-subtext) !important;
-}
-
-.theme-nav-sidebar .border-slate-800 {
-  border-color: var(--nav-border) !important;
+  background-color: var(--nav-bg);
+  border-bottom-color: var(--nav-border);
+  color: var(--nav-text);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.16);
 }
 
 /* ==========================================================================
-   MAIN CONTENT AREA - SOLID, HIGH-CONTRAST OPAQUE CARDS
+   HERO BANNER (Always Crisp Deep Navy Command Header as in Reference)
    ========================================================================== */
-
-main {
-  background-color: var(--app-bg) !important;
-  color: var(--text-primary) !important;
+.erp-hero-banner {
+  background: var(--hero-bg) !important;
+  border: 1px solid var(--hero-border) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.28) !important;
 }
 
-/* Solid Opaque Cards */
-main .bg-slate-900,
-main .bg-slate-900\/90,
-main .bg-slate-900\/80,
-main .bg-slate-900\/60,
-main .bg-slate-950 {
+.erp-hero-banner h1,
+.erp-hero-banner h2,
+.erp-hero-banner h3,
+.erp-hero-banner .hero-title {
+  color: #ffffff !important;
+}
+
+.erp-hero-banner .hero-subtitle {
+  color: #cbd5e1 !important;
+}
+
+.erp-hero-banner input,
+.erp-hero-banner select {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.erp-hero-banner input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.erp-hero-banner select option {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   MAIN CONTENT AREA — ADAPTIVE SURFACES ACROSS ALL 28 VIEWS
+   ========================================================================== */
+main {
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+}
+
+/* Surface Cards inside main (excluding .erp-hero-banner) */
+main .bg-slate-900:not(.erp-hero-banner),
+main .bg-slate-900\/90:not(.erp-hero-banner),
+main .bg-slate-900\/80:not(.erp-hero-banner),
+main .bg-slate-900\/60:not(.erp-hero-banner),
+main .bg-slate-950:not(.erp-hero-banner) {
   background-color: var(--card-bg) !important;
   border-color: var(--card-border) !important;
   box-shadow: var(--card-shadow) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
 }
 
-main .bg-slate-800 {
+main .bg-slate-800:not(.erp-hero-banner),
+main .bg-slate-900\/40:not(.erp-hero-banner),
+main .bg-slate-900\/50:not(.erp-hero-banner),
+main .bg-slate-950\/40:not(.erp-hero-banner),
+main .bg-slate-950\/60:not(.erp-hero-banner),
+main .bg-slate-950\/70:not(.erp-hero-banner) {
   background-color: var(--card-inner-bg) !important;
   border-color: var(--border-subtle) !important;
 }
 
-main .bg-slate-900\/40,
-main .bg-slate-900\/50,
-main .bg-slate-950\/40 {
-  background-color: var(--card-inner-bg) !important;
-  border-color: var(--border-subtle) !important;
-}
-
-main .hover\:bg-slate-800:hover {
+main .hover\:bg-slate-800:hover,
+main .hover\:bg-slate-950\/40:hover {
   background-color: var(--card-inner-bg) !important;
 }
 
-/* High Contrast Typography */
-main .text-white {
+/* Typography Contrast inside main (excluding dark hero banners & solid colored buttons) */
+main :not(.erp-hero-banner) .text-white:not(.keep-white),
+main .text-white:not(.erp-hero-banner):not(.erp-hero-banner *):not(.keep-white) {
   color: var(--text-primary) !important;
-  font-weight: 700;
 }
 
-main .text-slate-100,
-main .text-slate-200 {
+main .text-slate-100:not(.erp-hero-banner *),
+main .text-slate-200:not(.erp-hero-banner *) {
   color: var(--text-primary) !important;
-  font-weight: 600;
 }
 
-main .text-slate-300 {
+main .text-slate-300:not(.erp-hero-banner *),
+main .text-slate-400:not(.erp-hero-banner *) {
   color: var(--text-secondary) !important;
 }
 
-main .text-slate-400 {
-  color: var(--text-secondary) !important;
-}
-
-main .text-slate-500 {
+main .text-slate-500:not(.erp-hero-banner *) {
   color: var(--text-muted) !important;
 }
 
-/* Borders in main */
-main .border-slate-800,
-main .border-slate-700,
+/* Borders */
+main .border-slate-800:not(.erp-hero-banner),
+main .border-slate-800\/80:not(.erp-hero-banner),
+main .border-slate-700:not(.erp-hero-banner),
 main .divide-slate-800,
 main .divide-slate-700 {
   border-color: var(--border-subtle) !important;
 }
 
-/* Form inputs & selects */
-main input,
-main select,
-main textarea {
+/* Form inputs & selects outside hero banner */
+main input:not(.erp-hero-banner input):not([type="checkbox"]):not([type="radio"]),
+main select:not(.erp-hero-banner select),
+main textarea:not(.erp-hero-banner textarea) {
   background-color: var(--input-bg) !important;
   color: var(--input-text) !important;
   border-color: var(--input-border) !important;
@@ -326,7 +325,110 @@ main input:focus,
 main select:focus,
 main textarea:focus {
   border-color: var(--accent-color) !important;
-  box-shadow: 0 0 0 2px var(--accent-glow) !important;
+  box-shadow: 0 0 0 3px var(--accent-glow) !important;
+  outline: none;
+}
+
+/* Light-Mode Semantic Badge & Status Polish (makes all 28 views crisp on white cards) */
+[data-theme="prayosha-executive"] main .text-amber-300,
+[data-theme="prayosha-executive"] main .text-amber-400,
+[data-theme="prayosha-executive"] main .text-brand-300,
+[data-theme="prayosha-executive"] main .text-brand-400,
+[data-theme="alpine-pure"] main .text-amber-300,
+[data-theme="alpine-pure"] main .text-amber-400,
+[data-theme="alpine-pure"] main .text-brand-300,
+[data-theme="alpine-pure"] main .text-brand-400,
+[data-theme="sandstone-terracotta"] main .text-amber-300,
+[data-theme="sandstone-terracotta"] main .text-amber-400,
+[data-theme="sandstone-terracotta"] main .text-brand-300,
+[data-theme="sandstone-terracotta"] main .text-brand-400 {
+  color: #b45309 !important;
+}
+
+[data-theme="prayosha-executive"] main .erp-hero-banner .text-amber-300,
+[data-theme="prayosha-executive"] main .erp-hero-banner .text-amber-400,
+[data-theme="prayosha-executive"] main .erp-hero-banner .text-brand-400,
+[data-theme="alpine-pure"] main .erp-hero-banner .text-amber-300,
+[data-theme="alpine-pure"] main .erp-hero-banner .text-amber-400,
+[data-theme="sandstone-terracotta"] main .erp-hero-banner .text-amber-300,
+[data-theme="sandstone-terracotta"] main .erp-hero-banner .text-amber-400 {
+  color: #fbbf24 !important;
+}
+
+[data-theme="prayosha-executive"] main .text-emerald-300,
+[data-theme="prayosha-executive"] main .text-emerald-400,
+[data-theme="alpine-pure"] main .text-emerald-300,
+[data-theme="alpine-pure"] main .text-emerald-400,
+[data-theme="sandstone-terracotta"] main .text-emerald-300,
+[data-theme="sandstone-terracotta"] main .text-emerald-400 {
+  color: #047857 !important;
+}
+
+[data-theme="prayosha-executive"] main .text-sky-300,
+[data-theme="prayosha-executive"] main .text-sky-400,
+[data-theme="alpine-pure"] main .text-sky-300,
+[data-theme="alpine-pure"] main .text-sky-400,
+[data-theme="sandstone-terracotta"] main .text-sky-300,
+[data-theme="sandstone-terracotta"] main .text-sky-400 {
+  color: #0369a1 !important;
+}
+
+[data-theme="prayosha-executive"] main .text-purple-300,
+[data-theme="prayosha-executive"] main .text-purple-400,
+[data-theme="alpine-pure"] main .text-purple-300,
+[data-theme="alpine-pure"] main .text-purple-400,
+[data-theme="sandstone-terracotta"] main .text-purple-300,
+[data-theme="sandstone-terracotta"] main .text-purple-400 {
+  color: #7e22ce !important;
+}
+
+[data-theme="prayosha-executive"] main .text-rose-300,
+[data-theme="prayosha-executive"] main .text-rose-400,
+[data-theme="alpine-pure"] main .text-rose-300,
+[data-theme="alpine-pure"] main .text-rose-400,
+[data-theme="sandstone-terracotta"] main .text-rose-300,
+[data-theme="sandstone-terracotta"] main .text-rose-400 {
+  color: #be123c !important;
+}
+
+[data-theme="prayosha-executive"] main .bg-emerald-950\/30,
+[data-theme="prayosha-executive"] main .bg-emerald-950,
+[data-theme="alpine-pure"] main .bg-emerald-950\/30,
+[data-theme="sandstone-terracotta"] main .bg-emerald-950\/30 {
+  background-color: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+}
+
+[data-theme="prayosha-executive"] main .bg-amber-950\/40,
+[data-theme="prayosha-executive"] main .bg-amber-950,
+[data-theme="alpine-pure"] main .bg-amber-950\/40,
+[data-theme="sandstone-terracotta"] main .bg-amber-950\/40 {
+  background-color: #fffbeb !important;
+  border-color: #fde68a !important;
+}
+
+[data-theme="prayosha-executive"] main .bg-sky-950\/40,
+[data-theme="prayosha-executive"] main .bg-sky-950,
+[data-theme="alpine-pure"] main .bg-sky-950\/40,
+[data-theme="sandstone-terracotta"] main .bg-sky-950\/40 {
+  background-color: #f0f9ff !important;
+  border-color: #bae6fd !important;
+}
+
+[data-theme="prayosha-executive"] main .bg-purple-950\/40,
+[data-theme="prayosha-executive"] main .bg-purple-950,
+[data-theme="alpine-pure"] main .bg-purple-950\/40,
+[data-theme="sandstone-terracotta"] main .bg-purple-950\/40 {
+  background-color: #faf5ff !important;
+  border-color: #e9d5ff !important;
+}
+
+[data-theme="prayosha-executive"] main .bg-rose-950\/40,
+[data-theme="prayosha-executive"] main .bg-rose-950,
+[data-theme="alpine-pure"] main .bg-rose-950\/40,
+[data-theme="sandstone-terracotta"] main .bg-rose-950\/40 {
+  background-color: #fff1f2 !important;
+  border-color: #fecdd3 !important;
 }
 
 /* Custom Scrollbar */
@@ -338,9 +440,9 @@ main textarea:focus {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.4);
+  background: rgba(100, 116, 139, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.7);
+  background: rgba(100, 116, 139, 0.65);
 }

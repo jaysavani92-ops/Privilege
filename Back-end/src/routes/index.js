@@ -106,12 +106,16 @@ router.post('/waste', extended.addWasteLog)
 // Module 16: Asset Management
 router.get('/assets', extended.getAssets)
 
-// Module 17: POS / Order Taking Management
 // Module 17: POS / Restaurant Order Taking Management
 router.get('/restaurant/tables', restaurant.getTables)
 router.patch('/restaurant/tables/:id/status', restaurant.updateTableStatus)
+router.patch('/restaurant/tables/:id/guest', restaurant.attachGuestToTable)
+router.post('/restaurant/tables/:id/seat-waiting', restaurant.seatFromWaiting)
+router.post('/restaurant/tables/:id/fire-held', restaurant.fireHeldItems)
+router.post('/restaurant/tables/:id/void-item', restaurant.voidOrderItem)
 router.post('/restaurant/orders', restaurant.createOrUpdateOrder)
 router.post('/restaurant/tables/transfer', restaurant.transferTable)
+router.post('/restaurant/tables/merge', restaurant.mergeTables)
 router.post('/restaurant/tables/:id/bill', restaurant.billTable)
 router.post('/restaurant/tables/:id/settle', restaurant.settleTable)
 
