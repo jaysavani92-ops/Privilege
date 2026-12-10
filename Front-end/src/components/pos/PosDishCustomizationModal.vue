@@ -167,10 +167,11 @@
 </template>
 
 <script setup>
-import { reactive, watch } from 'vue'
+import { ref, reactive, watch, onMounted } from 'vue'
 import { SlidersHorizontal, X, Check } from 'lucide-vue-next'
+import { superCoreApi } from '@/api/superCoreApi'
 
-const PORTION_SPLITS = [
+const PORTION_SPLITS = ref([
   { id: '', label: 'Full / Standard', desc: '1 Plate / 1 Bowl' },
   { id: '1/2 (One by Two)', label: '1/2 (One by Two)', desc: '2 Bowls' },
   { id: '2/3 (Two by Three)', label: '2/3 (Two by Three)', desc: '3 Bowls' },
@@ -179,17 +180,17 @@ const PORTION_SPLITS = [
   { id: '3/6 (Three by Six)', label: '3/6 (Three by Six)', desc: '6 Bowls' },
   { id: '4/8 (Four by Eight)', label: '4/8 (Four by Eight)', desc: '8 Bowls' },
   { id: 'Individual Portions', label: 'Separately Plated', desc: 'Separate Plates' }
-]
+])
 
-const SPICE_LEVELS = [
+const SPICE_LEVELS = ref([
   { id: 'mild', label: '🟢 Mild (મોળું)', desc: 'Zero Chili / Kids' },
   { id: 'medium', label: '⚖️ Medium (મીડિયમ)', desc: 'Balanced Taste' },
   { id: 'spicy', label: '🌶️ Spicy (તીખું)', desc: 'Chef Teekha' },
   { id: 'extra_spicy', label: '🔥 Extra Spicy', desc: 'Kolhapuri Fire' },
   { id: 'sweetish', label: '🍯 Sweet Touch', desc: 'Khat-Mithu' }
-]
+])
 
-const EXCLUSIONS = [
+const EXCLUSIONS = ref([
   { id: 'No Coriander', label: '🚫 No Coriander' },
   { id: 'No Garlic', label: '🚫 No Garlic' },
   { id: 'No Onion', label: '🚫 No Onion' },
@@ -198,22 +199,35 @@ const EXCLUSIONS = [
   { id: 'No Sugar', label: '🚫 No Sugar' },
   { id: 'No Cashew / Nut Allergy', label: '🚫 No Cashew' },
   { id: 'No Cream / Dairy', label: '🚫 No Cream' }
-]
+])
 
-const COOKING_STYLES = [
+const COOKING_STYLES = ref([
   { id: 'Less Oil', label: '🫒 Less Oil (ઓછું તેલ)' },
   { id: 'Extra Butter / Desi Ghee', label: '🧈 Extra Butter / Ghee' },
   { id: 'Extra Crispy', label: '🔥 Extra Crispy (કડક)' },
   { id: 'More Gravy', label: '🍲 More Gravy (વધુ ગ્રેવી)' },
   { id: 'Dry Style', label: '🥣 Dry / Semi-Gravy' },
   { id: 'Extra Grated Cheese', label: '🧀 Extra Grated Cheese' }
-]
+])
 
-const SERVING_TIMINGS = [
+const SERVING_TIMINGS = ref([
   { id: 'Serve First (Starter / Soup)', label: '⏱️ Serve First' },
   { id: 'Serve with Main Course', label: '🍽️ With Main Course' },
   { id: 'Serve at End', label: '☕ Serve at End' }
-]
+])
+
+onMounted(async () => {
+  try {
+    const res = await superCoreApi.getCustomizations()
+    if (res.success && res.data) {
+      if (res.data.portionSplits?.length) PORTION_SPLITS.value = res.data.portionSplits
+      if (res.data.exclusions?.length) EXCLUSIONS.value = res.data.exclusions
+      if (res.data.cookingStyles?.length) COOKING_STYLES.value = res.data.cookingStyles
+    }
+  } catch {
+    // Keep built-in defaults if offline
+  }
+})
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },

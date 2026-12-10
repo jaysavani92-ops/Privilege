@@ -215,8 +215,11 @@
               </p>
             </div>
 
-            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
-              <span class="text-xs font-extrabold font-mono text-amber-700">₹{{ dish.price }}</span>
+            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold font-mono text-amber-700">₹{{ dish.price }}</span>
+                <span v-if="dish.weight" class="text-[10px] font-mono text-slate-400">• {{ dish.weight }}</span>
+              </div>
               <span
                 v-if="getNewItemQty(dish.id) > 0"
                 class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-black text-[11px] flex items-center justify-center shadow-sm"
@@ -576,17 +579,21 @@ const selectedCourse = ref('Course 1')
 const holdNewCourse = ref(false)
 const guestLookupPhone = ref('')
 
-const categories = [
-  'All',
-  'Soups & Shurba',
-  'Surati Starters & Farsan',
-  'Tandoor & Starters',
-  'Paneer Specialties',
-  'Gujarati Kathiyawadi Heritage',
-  'Breads & Rice',
-  'Desserts & Mithai',
-  'Beverages & Mocktails'
-]
+const categories = computed(() => {
+  const defaults = [
+    'Soups & Shurba',
+    'Surati Starters & Farsan',
+    'Tandoor & Starters',
+    'Paneer Specialties',
+    'Gujarati Kathiyawadi Heritage',
+    'Breads & Rice',
+    'Desserts & Mithai',
+    'Beverages & Mocktails'
+  ]
+  const fromItems = erpStore.menuItems.map(i => i.category).filter(Boolean)
+  const merged = [...new Set([...defaults, ...fromItems])]
+  return ['All', ...merged]
+})
 
 const newCart = ref([])
 const currentKotNumber = ref(`KOT-${Math.floor(1000 + Math.random() * 9000)}`)

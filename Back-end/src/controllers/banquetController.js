@@ -82,19 +82,33 @@ export const createBooking = async (req, res) => {
       specialRequests = ''
     } = req.body
 
-    const hall = mockDb.halls.find(h => h.id === hallId)
+    const hall = mockDb.halls.find(h => h.id === hallId) || mockDb.lawns.find(l => l.id === hallId)
     if (!hall) {
-      return res.status(400).json({ success: false, message: 'Invalid banquet hall selected' })
+      return res.status(400).json({ success: false, message: 'Invalid banquet hall or lawn selected' })
     }
 
-    const pkg = mockDb.cateringPackages.find(p => p.id === cateringPackageId)
-    const perPlateRate = pkg ? pkg.perPlatePrice : 650
+    // Slot conflict check for confirmed/tentative bookings on same venue & date
+    const conflict = mockDb.bookings.find(b => {
+      if (b.hallId !== hall.id || b.eventDate !== eventDate || b.status === 'cancelled') return false
+      if (b.slot === 'full_day' || slot === 'full_day') return true
+      return b.slot === slot
+    })
+    if (conflict) {
+      return res.status(409).json({
+        success: false,
+        message: `Venue "${hall.name}" is already booked on ${eventDate} (${conflict.slotDisplay}) under ${conflict.bookingCode}.`
+      })
+    }
+
+    const pkg = (mockDb.cateringPackages || []).find(p => p.id === cateringPackageId)
+    const perPlateRate = pkg ? (pkg.perPlatePrice ?? pkg.pricePerPlate ?? 650) : 650
     const paxCount = Number(expectedPax) || 100
     const cateringAmount = paxCount * perPlateRate
-    const hallRent = hall.sessionRate
+    const hallRent = hall.sessionRate ?? hall.rentalRate ?? 0
 
     const subtotal = Number(cateringAmount) + Number(hallRent) + Number(decorCharges) + Number(djSoundCharges) + Number(extraServicesCharges) - Number(discountAmount)
-    const taxAmount = Math.round(subtotal * 0.05) // 5% GST
+    const gstPct = mockDb.businessSettings?.banquetGstPct ?? 18
+    const taxAmount = Math.round(subtotal * (gstPct / 100))
     const grandTotal = subtotal + taxAmount
     const advance = Number(advanceReceived) || 0
     const balanceDue = Math.max(0, grandTotal - advance)
@@ -120,7 +134,7 @@ export const createBooking = async (req, res) => {
       customerEmail,
       expectedPax: paxCount,
       cateringPackageId: pkg ? pkg.id : null,
-      cateringPackageName: pkg ? pkg.packageName : 'Custom Package',
+      cateringPackageName: pkg ? (pkg.packageName || pkg.name) : 'Custom Package',
       perPlateRate,
       cateringAmount,
       hallRent,
@@ -128,6 +142,7 @@ export const createBooking = async (req, res) => {
       djSoundCharges: Number(djSoundCharges),
       extraServicesCharges: Number(extraServicesCharges),
       discountAmount: Number(discountAmount),
+      gstPct,
       taxAmount,
       grandTotal,
       advanceReceived: advance,

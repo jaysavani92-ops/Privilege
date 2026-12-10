@@ -124,14 +124,19 @@ export const getAssets = (req, res) => res.json({ success: true, data: mockDb.as
 
 // 18. Super Admin Engine Console
 export const getSuperAdminStats = (req, res) => {
+  const grandBanquetCapacity = Math.max(0, ...(mockDb.halls || []).map(h => Number(h.capacityMax) || 0))
+  const lawnCapacity = Math.max(0, ...(mockDb.lawns || []).map(l => Number(l.capacityMax) || 0))
+  const restaurantSeatsTotal = (mockDb.tables || []).reduce((sum, t) => sum + (Number(t.capacity) || 0), 0)
+
   res.json({
     success: true,
     data: {
       campusStatus: '100% Operational',
       activeModules: 23,
-      grandBanquetCapacity: 1200,
-      lawnCapacity: 2500,
+      grandBanquetCapacity,
+      lawnCapacity,
       restaurantTablesTotal: mockDb.tables.length,
+      restaurantSeatsTotal,
       destinationRoomsTotal: mockDb.rooms.length,
       recentAuditLogs: mockDb.auditLogs,
       systemHealth: 'Healthy',
@@ -190,10 +195,22 @@ export const updateLinenCount = (req, res) => {
 export const getKdsTickets = (req, res) => res.json({ success: true, data: mockDb.kdsTickets })
 export const updateKdsTicketStatus = (req, res) => {
   const { id } = req.params
-  const { status } = req.body
+  const { status, itemIndex, itemStatus } = req.body
   const ticket = mockDb.kdsTickets.find(t => t.id === id)
   if (!ticket) return res.status(404).json({ success: false, message: 'KDS Ticket not found' })
-  ticket.status = status
+
+  if (itemIndex !== undefined && ticket.items[itemIndex]) {
+    ticket.items[itemIndex].status = itemStatus || 'ready'
+    const allReady = ticket.items.every(i => i.status === 'ready')
+    if (allReady && ticket.status !== 'served') ticket.status = 'ready'
+  }
+
+  if (status) {
+    ticket.status = status
+    if (status === 'ready' || status === 'served') {
+      ticket.items.forEach(i => { i.status = status === 'served' ? 'served' : 'ready' })
+    }
+  }
   return res.json({ success: true, data: ticket })
 }
 

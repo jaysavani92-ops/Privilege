@@ -172,7 +172,7 @@
             <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Dynamic UPI QR</p>
             <img v-if="qrDataUrl" :src="qrDataUrl" alt="Dynamic UPI QR" class="w-36 h-36 rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm" />
             <p class="font-mono font-extrabold text-sm text-slate-900">₹{{ upiPayAmount.toLocaleString('en-IN') }}.00</p>
-            <p class="text-[10px] text-slate-500 font-mono">prayoshaprivilege@icici</p>
+            <p class="text-[10px] text-slate-500 font-mono">{{ bizSettings.upiId }}</p>
           </div>
 
           <!-- 80mm Receipt Summary -->
@@ -181,8 +181,8 @@
             class="p-4 rounded-2xl border border-slate-800 font-mono text-[11px] space-y-2 bg-[#1e293b] text-slate-200"
           >
             <div class="text-center pb-2 border-b border-dashed border-slate-600">
-              <h4 class="font-black text-xs text-white">PRAYOSHA PRIVILEGE RESTAURANT</h4>
-              <p class="text-[10px] text-slate-400">Dumas Road, Surat • GSTIN: 24AAAFP1234F1Z8</p>
+              <h4 class="font-black text-xs text-white">{{ bizSettings.businessName }}</h4>
+              <p class="text-[10px] text-slate-400">{{ bizSettings.address }} • GSTIN: {{ bizSettings.gstin }}</p>
             </div>
 
             <div class="py-1 border-b border-dashed border-slate-600 space-y-1 max-h-32 overflow-y-auto">
@@ -200,7 +200,7 @@
                 <span>Discount ({{ discountPercent }}%):</span><span>-₹{{ discountAmount }}</span>
               </div>
               <div class="flex justify-between text-slate-400">
-                <span>GST (5% CGST+SGST):</span><span>₹{{ totalGst }}</span>
+                <span>GST ({{ totalGstPct }}% CGST+SGST):</span><span>₹{{ totalGst }}</span>
               </div>
               <div v-if="redeemedAmount > 0" class="flex justify-between text-amber-300">
                 <span>Royalty Points Redeemed:</span><span>-₹{{ redeemedAmount }}</span>
@@ -239,6 +239,7 @@ import QRCode from 'qrcode'
 import { CreditCard, X, Crown, Printer } from 'lucide-vue-next'
 import { useErpStore } from '@/stores/erpStore'
 import { useAuthStore } from '@/stores/authStore'
+import { superCoreApi } from '@/api/superCoreApi'
 
 const PAYMENT_MODES = ['UPI / QR', 'Cash Counter', 'Credit / Debit Card']
 
@@ -284,9 +285,20 @@ const rawSubtotal = computed(() => {
   return Math.round((props.table?.orderAmount || 0) / 1.05)
 })
 
+const bizSettings = reactive({
+  businessName: 'PRAYOSHA PRIVILEGE RESTAURANT',
+  address: 'Dumas Road, Surat',
+  gstin: '24AAAFP1234F1Z8',
+  upiId: 'prayoshaprivilege@icici',
+  upiMerchantName: 'Prayosha Privilege Surat',
+  restaurantCgstPct: 2.5,
+  restaurantSgstPct: 2.5
+})
+
+const totalGstPct = computed(() => (Number(bizSettings.restaurantCgstPct) || 0) + (Number(bizSettings.restaurantSgstPct) || 0))
 const discountAmount = computed(() => Math.round(rawSubtotal.value * (discountPercent.value / 100)))
 const discountedSub = computed(() => Math.max(0, rawSubtotal.value - discountAmount.value))
-const totalGst = computed(() => Math.round(discountedSub.value * 0.05))
+const totalGst = computed(() => Math.round(discountedSub.value * (totalGstPct.value / 100)))
 const grossTotal = computed(() => discountedSub.value + totalGst.value)
 
 const redeemedAmount = computed(() => {
@@ -300,7 +312,7 @@ const splitTotalEntered = computed(() => (splits.upi || 0) + (splits.cash || 0) 
 
 const regenerateQr = async () => {
   const amt = upiPayAmount.value
-  const upiUri = `upi://pay?pa=prayoshaprivilege@icici&pn=Prayosha%20Privilege%20Surat&am=${amt}&cu=INR&tn=${encodeURIComponent(`Table ${props.table?.tableNumber || 'POS'}`)}`
+  const upiUri = `upi://pay?pa=${encodeURIComponent(bizSettings.upiId)}&pn=${encodeURIComponent(bizSettings.upiMerchantName)}&am=${amt}&cu=INR&tn=${encodeURIComponent(`Table ${props.table?.tableNumber || 'POS'}`)}`
   try {
     qrDataUrl.value = await QRCode.toDataURL(upiUri, { width: 220, margin: 1 })
   } catch {
@@ -308,8 +320,14 @@ const regenerateQr = async () => {
   }
 }
 
-watch(() => [props.modelValue, props.table], ([open]) => {
+watch(() => [props.modelValue, props.table], async ([open]) => {
   if (open && props.table) {
+    try {
+      const sRes = await superCoreApi.getSettings()
+      if (sRes.success && sRes.data) Object.assign(bizSettings, sRes.data)
+    } catch {
+      // Fallback to defaults
+    }
     customerName.value = props.table.guestName || ''
     customerPhone.value = props.table.guestPhone || ''
     splitPax.value = Math.max(1, props.pax || 2)

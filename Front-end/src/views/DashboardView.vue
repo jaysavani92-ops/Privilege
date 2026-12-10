@@ -14,7 +14,7 @@
             </span>
           </div>
           <p class="hero-subtitle text-xs sm:text-sm mt-0.5">
-            Fine-Dine POS, 1,200-Pax Grand Ballroom, 45,000 Sq.Ft Royal Lawn &amp; Destination Wedding Suites
+            Fine-Dine POS ({{ totalDiningSeats }} Seats), {{ mainBanquetCapacity.toLocaleString('en-IN') }}-Pax Grand Ballroom, {{ mainLawnSqft.toLocaleString('en-IN') }} Sq.Ft Royal Lawn &amp; Destination Wedding Suites
           </p>
         </div>
       </div>
@@ -301,25 +301,47 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import {
   Building2, Search, RefreshCw, Plus, IndianRupee,
   CalendarDays, Utensils, Boxes, CheckCircle2
 } from 'lucide-vue-next'
 import { useErpStore } from '@/stores/erpStore'
 import { useAuthStore } from '@/stores/authStore'
+import { superCoreApi } from '@/api/superCoreApi'
 
 const erpStore = useErpStore()
 const authStore = useAuthStore()
 const facilityFilter = ref('')
+const liveVenues = ref({ halls: [], lawns: [], rooms: [] })
 
-const facilities = [
+onMounted(async () => {
+  try {
+    const res = await superCoreApi.getVenues()
+    if (res.success && res.data) liveVenues.value = res.data
+  } catch {
+    // Fallback to store data
+  }
+})
+
+const totalDiningSeats = computed(() =>
+  erpStore.tables.reduce((sum, t) => sum + (Number(t.capacity) || 0), 0) || 140
+)
+
+const primaryHall = computed(() => liveVenues.value.halls?.[0] || erpStore.halls?.[0] || {})
+const primaryLawn = computed(() => liveVenues.value.lawns?.[0] || {})
+
+const mainBanquetCapacity = computed(() => Number(primaryHall.value.capacityMax) || 1200)
+const mainLawnCapacity = computed(() => Number(primaryLawn.value.capacityMax) || 2500)
+const mainLawnSqft = computed(() => Number(primaryLawn.value.lawnAreaSqft) || 45000)
+
+const facilities = computed(() => [
   {
     id: 'restaurant',
     code: 'DINING • M17',
     title: 'Fine-Dine Restaurant',
-    location: 'AC Hall, Family Lounge & Terrace',
-    capacity: '140 Seats',
+    location: `${erpStore.tables.length} Active Tables Across Zones`,
+    capacity: `${totalDiningSeats.value.toLocaleString('en-IN')} Seats`,
     area: '4,500 Sq. Ft',
     status: 'ACTIVE',
     route: '/pos'
@@ -327,20 +349,20 @@ const facilities = [
   {
     id: 'banquet',
     code: 'BANQUET • M5',
-    title: 'Grand Crystal Ballroom',
+    title: primaryHall.value.name || 'Grand Crystal Ballroom',
     location: 'Dumas Road Campus • Pillar-less AC',
-    capacity: '1,200 Pax',
-    area: '14,000 Sq. Ft',
+    capacity: `${mainBanquetCapacity.value.toLocaleString('en-IN')} Pax`,
+    area: `${(Number(primaryHall.value.floorAreaSqft) || 14000).toLocaleString('en-IN')} Sq. Ft`,
     status: 'ACTIVE',
     route: '/banquet'
   },
   {
     id: 'lawn',
     code: 'PARTY PLOT • M13',
-    title: 'Prayosha Royal Lawn',
+    title: primaryLawn.value.name || 'Prayosha Royal Lawn',
     location: 'Open Mandap & Buffet Grounds',
-    capacity: '2,500 Pax',
-    area: '45,000 Sq. Ft',
+    capacity: `${mainLawnCapacity.value.toLocaleString('en-IN')} Pax`,
+    area: `${mainLawnSqft.value.toLocaleString('en-IN')} Sq. Ft`,
     status: 'ACTIVE',
     route: '/lawn'
   },
@@ -349,17 +371,17 @@ const facilities = [
     code: 'SUITES • M6',
     title: 'Destination Suites',
     location: 'Bridal, Groom & Family Rooms',
-    capacity: '48 Units',
+    capacity: `${liveVenues.value.rooms?.length || 48} Units`,
     area: 'Phase 2',
-    status: 'PHASE 2',
+    status: 'ACTIVE',
     route: '/rooms'
   }
-]
+])
 
 const filteredFacilities = computed(() => {
   const q = facilityFilter.value.trim().toLowerCase()
-  if (!q) return facilities
-  return facilities.filter(f =>
+  if (!q) return facilities.value
+  return facilities.value.filter(f =>
     f.title.toLowerCase().includes(q) ||
     f.location.toLowerCase().includes(q) ||
     f.code.toLowerCase().includes(q)

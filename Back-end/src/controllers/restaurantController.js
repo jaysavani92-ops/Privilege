@@ -8,11 +8,13 @@ const findTable = (tableId) => {
 }
 
 const calcOrderTotals = (items = [], discountPercent = 0, pointsRedeemed = 0) => {
+  const cgstRate = (mockDb.businessSettings?.restaurantCgstPct ?? 2.5) / 100
+  const sgstRate = (mockDb.businessSettings?.restaurantSgstPct ?? 2.5) / 100
   const rawSubtotal = items.reduce((sum, item) => sum + ((item.price || 0) * (item.quantity || 1)), 0)
   const discountAmount = Math.round(rawSubtotal * (Math.max(0, Math.min(100, discountPercent)) / 100))
   const discountedSubtotal = Math.max(0, rawSubtotal - discountAmount)
-  const cgst = +(discountedSubtotal * 0.025).toFixed(2)
-  const sgst = +(discountedSubtotal * 0.025).toFixed(2)
+  const cgst = +(discountedSubtotal * cgstRate).toFixed(2)
+  const sgst = +(discountedSubtotal * sgstRate).toFixed(2)
   const grossWithTax = Math.round(discountedSubtotal + cgst + sgst)
   const redeemValue = Math.min(grossWithTax, Math.max(0, Number(pointsRedeemed) || 0))
   const total = Math.max(0, grossWithTax - redeemValue)
@@ -80,6 +82,7 @@ const buildKdsTicket = ({ kotNumber, orderId, tableNumber, section, captain, pax
   })),
   status: 'cooking',
   orderTime: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+  createdAt: new Date().toISOString(),
   elapsedMinutes: 0
 })
 

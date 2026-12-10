@@ -218,7 +218,10 @@ import { useAuthStore } from '@/stores/authStore'
 const erpStore = useErpStore()
 const authStore = useAuthStore()
 
-const sections = ['All Sections', 'AC Dining Hall', 'Family Lounge', 'Terrace Garden']
+const sections = computed(() => {
+  const unique = [...new Set(erpStore.tables.map(t => t.section).filter(Boolean))]
+  return ['All Sections', ...unique]
+})
 const activeSection = ref('All Sections')
 
 const filteredTables = computed(() => {

@@ -8,6 +8,7 @@ import * as inventory from '../controllers/inventoryController.js'
 import * as billing from '../controllers/billingController.js'
 import * as media from '../controllers/mediaController.js'
 import * as userController from '../controllers/userController.js'
+import * as superCore from '../controllers/superCoreController.js'
 import * as extended from '../controllers/extendedModulesController.js'
 import { isSupabaseConfigured } from '../config/supabase.js'
 import { isR2Configured } from '../config/r2.js'
@@ -104,7 +105,7 @@ router.get('/waste', extended.getWasteLogs)
 router.post('/waste', extended.addWasteLog)
 
 // Module 16: Asset Management
-router.get('/assets', extended.getAssets)
+router.get('/assets', superCore.getSuperCoreAssets)
 
 // Module 17: POS / Restaurant Order Taking Management
 router.get('/restaurant/tables', restaurant.getTables)
@@ -119,8 +120,48 @@ router.post('/restaurant/tables/merge', restaurant.mergeTables)
 router.post('/restaurant/tables/:id/bill', restaurant.billTable)
 router.post('/restaurant/tables/:id/settle', restaurant.settleTable)
 
-// Module 18: Super Admin Engine Console
+// Module 18: Super Admin Engine Console & Master Data
 router.get('/admin/console', extended.getSuperAdminStats)
+router.get('/super-core/zones', superCore.getZones)
+router.post('/super-core/zones', superCore.createZone)
+router.put('/super-core/zones/:id', superCore.updateZone)
+router.delete('/super-core/zones/:id', superCore.deleteZone)
+router.get('/super-core/tables', superCore.getSuperCoreTables)
+router.post('/super-core/tables', superCore.createTables)
+router.put('/super-core/tables/:id', superCore.updateTableConfig)
+router.delete('/super-core/tables/:id', superCore.deleteTableConfig)
+router.get('/super-core/menu/categories', superCore.getMenuCategories)
+router.post('/super-core/menu/categories', superCore.createMenuCategory)
+router.delete('/super-core/menu/categories/:id', superCore.deleteMenuCategory)
+router.put('/super-core/menu/items/:id', superCore.updateMenuItem)
+router.delete('/super-core/menu/items/:id', superCore.deleteMenuItem)
+router.get('/super-core/customizations', superCore.getCustomizations)
+router.put('/super-core/customizations', superCore.updateCustomizations)
+router.get('/super-core/venues', superCore.getVenuesMaster)
+router.post('/super-core/venues/halls', superCore.saveHall)
+router.put('/super-core/venues/halls/:id', superCore.saveHall)
+router.post('/super-core/venues/lawns', superCore.saveLawn)
+router.put('/super-core/venues/lawns/:id', superCore.saveLawn)
+router.post('/super-core/venues/packages', superCore.saveCateringPackage)
+router.put('/super-core/venues/packages/:id', superCore.saveCateringPackage)
+router.delete('/super-core/venues/packages/:id', superCore.deleteCateringPackage)
+router.post('/super-core/venues/rooms', superCore.saveRoomMaster)
+router.put('/super-core/venues/rooms/:id', superCore.saveRoomMaster)
+router.delete('/super-core/venues/rooms/:id', superCore.deleteRoomMaster)
+router.get('/super-core/settings', superCore.getBusinessSettings)
+router.put('/super-core/settings', superCore.updateBusinessSettings)
+router.get('/super-core/skus/options', superCore.getSkuOptions)
+router.post('/super-core/skus/options', superCore.addSkuOption)
+router.get('/super-core/skus', superCore.getSkus)
+router.post('/super-core/skus', superCore.createSku)
+router.put('/super-core/skus/:id', superCore.updateSku)
+router.delete('/super-core/skus/:id', superCore.deleteSku)
+router.get('/super-core/assets', superCore.getSuperCoreAssets)
+router.post('/super-core/assets', superCore.createAsset)
+router.put('/super-core/assets/:id', superCore.updateAsset)
+router.delete('/super-core/assets/:id', superCore.deleteAsset)
+router.get('/super-core/whatsapp-templates', superCore.getAssetWhatsappTemplates)
+router.put('/super-core/whatsapp-templates', superCore.updateAssetWhatsappTemplates)
 
 // Module 19: Casual Labor & Event Staff Management
 router.get('/casual-labor', extended.getCasualLaborRoster)

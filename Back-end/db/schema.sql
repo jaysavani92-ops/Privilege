@@ -264,6 +264,14 @@ CREATE TABLE IF NOT EXISTS inventory_items (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS sku_dropdown_options (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  option_type VARCHAR(50) NOT NULL, -- 'categories', 'units', 'storageTypes', 'gstRates'
+  option_value VARCHAR(100) NOT NULL,
+  option_label VARCHAR(150) NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
 -- MODULE 4: PURCHASE MANAGEMENT & VENDORS
 CREATE TABLE IF NOT EXISTS vendors (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -356,6 +364,17 @@ CREATE TABLE IF NOT EXISTS company_assets (
   condition VARCHAR(30) DEFAULT 'good', -- 'excellent', 'good', 'needs_repair', 'condemned'
   purchase_date DATE,
   purchase_cost NUMERIC(12, 2) DEFAULT 0.00,
+  serial_number VARCHAR(100),
+  model_number VARCHAR(100),
+  barcode VARCHAR(100),
+  vendor_name VARCHAR(150),
+  invoice_number VARCHAR(80),
+  warranty_expiry DATE,
+  next_service_due DATE,
+  amc_amount NUMERIC(10, 2) DEFAULT 0.00,
+  amc_cycle VARCHAR(30) DEFAULT 'none', -- 'none', 'monthly', 'quarterly', 'half_yearly', 'yearly'
+  photo_url TEXT,
+  notes TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 

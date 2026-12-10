@@ -36,18 +36,34 @@ export const toggleItemAvailability = async (req, res) => {
 
 export const createMenuItem = async (req, res) => {
   try {
-    const { name, category, price, dietary, isJain, description, imageUrl } = req.body
+    const {
+      name,
+      category,
+      price,
+      weight,
+      prepTime,
+      kitchenStation,
+      dietary,
+      isJain,
+      isSwaminarayan,
+      description,
+      imageUrl
+    } = req.body
     if (!name || !price || !category) {
       return res.status(400).json({ success: false, message: 'Name, category, and price are required' })
     }
 
     const newItem = {
       id: `menu-${Date.now()}`,
-      name,
-      category,
+      name: name.trim(),
+      category: category.trim(),
       price: Number(price),
+      weight: weight?.trim() || '',
+      prepTime: Number(prepTime) || 15,
+      kitchenStation: kitchenStation || 'Main Curry',
       dietary: dietary || 'veg',
       isJain: Boolean(isJain),
+      isSwaminarayan: Boolean(isSwaminarayan),
       description: description || '',
       imageUrl: imageUrl || 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80',
       isAvailable: true

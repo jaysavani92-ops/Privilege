@@ -133,6 +133,29 @@ export const useErpStore = defineStore('erp', {
       }
     },
 
+    async fetchTables() {
+      try {
+        const res = await restaurantApi.getTables()
+        if (res.success) {
+          this.tables = res.data
+          if (res.takeawayOrders) this.takeawayOrders = res.takeawayOrders
+        }
+      } catch (err) {
+        console.error('Failed to fetch tables:', err)
+      }
+    },
+
+    async fetchMenu() {
+      try {
+        const res = await menuApi.getItems()
+        if (res.success) {
+          this.menuItems = res.data
+        }
+      } catch (err) {
+        console.error('Failed to fetch menu:', err)
+      }
+    },
+
     async refreshPosLive() {
       try {
         const [tablesRes, waitRes, kdsRes, invRes] = await Promise.all([

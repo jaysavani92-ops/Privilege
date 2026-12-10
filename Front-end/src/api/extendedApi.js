@@ -68,7 +68,8 @@ export const extendedApi = {
 
   // 22. KDS
   getKdsTickets: () => apiClient.get('/kds/tickets'),
-  updateKdsStatus: (id, status) => apiClient.patch(`/kds/tickets/${id}/status`, { status }),
+  updateKdsStatus: (id, payload) =>
+    apiClient.patch(`/kds/tickets/${id}/status`, typeof payload === 'string' ? { status: payload } : payload),
 
   // 23. Communication Gateway
   getCommunicationLogs: () => apiClient.get('/communication/logs'),
